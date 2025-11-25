@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>用藥歷程甘特圖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .gantt {
+      display: grid;
+      grid-template-columns: 200px repeat(20, 1fr); /* 20 天示例，可調整 */
+      grid-auto-rows: 30px;
+      gap: 2px;
+    }
+    .gantt .header {
+      background: #f0f0f0;
+      text-align: center;
+      line-height: 30px;
+      font-weight: bold;
+    }
+    .gantt .task-name {
+      background: #fafafa;
+      padding-left: 5px;
+      line-height: 30px;
+    }
+    .bar {
+      background-color: #4CAF50;
+      border-radius: 4px;
+      height: 24px;
+      margin-top: 3px;
+    }
+    .bar-midodrine { background: #ff9999; }
+    .bar-propranolol { background: #99ccff; }
+    .bar-amlodipine { background: #ffcc99; }
+    .bar-sennosides { background: #cc99ff; }
+    .bar-thyroxine { background: #66cc66; }
+    .bar-quetiapine { background: #ffcc66; }
+    .bar-cefixime { background: #66cccc; }
+    .bar-benzonatate { background: #ff6699; }
+    .bar-famotidine { background: #cccc66; }
+    .bar-darbepoetin { background: #9966cc; }
+  </style>
+</head>
+<body>
+
+  <h2>用藥歷程甘特圖</h2>
+  <div class="gantt">
+    <!-- Header: 日期 -->
+    <div class="header">藥品 / 日期</div>
+    <!-- 我們假設起始是 2025/11/14 到 12/05 (大約 22 天) -->
+    <!-- 這裡簡單標示每一天，可自行調整 -->
+    <script>
+      const startDate = new Date("2025-11-14");
+      for (let i = 0; i <= 22; i++) {
+        const d = new Date(startDate);
+        d.setDate(d.getDate() + i);
+        document.write(`<div class="header">${d.getMonth()+1}/${d.getDate()}</div>`);
+      }
+    </script>
+
+    <!-- 每個藥物一行 -->
+    <div class="task-name">Midodrine (2.5 mg)</div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div>
+    <!-- Midodrine 用於 2025/11/24 (1 天) -->
+    <div class="bar bar-midodrine" style="grid-column: ${ (24 - 14 + 1) } / span 1;"></div>
+    <!-- 補空格到行尾 -->
+    <script>
+      // 填剩下空格
+      const after = 23 - (24 - 14 + 1);
+      for (let i = 0; i < after; i++) document.write('<div></div>');
+    </script>
+
+    <div class="task-name">Propranolol (10 mg)</div>
+    <!-- 從 2025/11/14 到 2025/11/28 (15 天) -->
+    <script>
+      const start = 14, end = 28;
+      const colStart = start - 14 + 2; // +1 是 header offset, +1 是 index
+      document.write(`<div style="grid-column: ${colStart} / span ${end - start + 1};"><div class="bar bar-propranolol"></div></div>`);
+      // 補後方空格
+      const after2 = 23 - (end - start + 1) - (colStart - 2);
+      for (let i = 0; i < after2; i++) document.write('<div></div>');
+    </script>
+
+    <div class="task-name">Amlodipine (5 mg)</div>
+    <!-- 2025/11/14 ~ 11/28 (15 天) -->
+    <script>
+      const s3 = 14, e3 = 28;
+      const c3 = s3 - 14 + 2;
+      document.write(`<div style="grid-column: ${c3} / span ${e3 - s3 + 1};"><div class="bar bar-amlodipine"></div></div>`);
+      const after3 = 23 - (e3 - s3 + 1) - (c3 - 2);
+      for (let i = 0; i < after3; i++) document.write('<div></div>');
+    </script>
+
+    <div class="task-name">Sennosides (20 mg)</div>
+    <!-- 2025/11/17 ~ 12/01 (15 天) -->
+    <script>
+      const s4 = 17, e4 = 30; // 12/1 = 11/30 in 0-based days from 11/14
+      const c4 = s4 - 14 + 2;
+      document.write(`<div style="grid-column: ${c4} / span ${e4 - s4 + 1};"><div class="bar bar-sennosides"></div></div>`);
+      const after4 = 23 - (e4 - s4 + 1) - (c4 - 2);
+      for (let i = 0; i < after4; i++) document.write('<div></div>');
+    </script>
+
+    <div class="task-name">Thyroxine-Levo (50 mcg)</div>
+    <!-- 2025/11/18 ~ 12/02 -->
+    <script>
+      const s5 = 18, e5 = 30 + 1; // 12/2 = 11/30 + 2 = 32，從 11/14 起算
+      const c5 = s5 - 14 + 2;
+      document.write(`<div style="grid-column: ${c5} / span ${e5 - s5 + 1};"><div class="bar bar-thyroxine"></div></div>`);
+      const after5 = 23 - (e5 - s5 + 1) - (c5 - 2);
+      for (let i = 0; i < after5; i++) document.write('<div></div>');
+    </script>
+
+    <div class="task-name">QueTiApine (25 mg, 0.5 tab)</div>
+    <!-- 2025/11/20 ~ 12/04 -->
+    <script>
+      const s6 = 20, e6 = 30 + 4; // 12/4 = 11/14 起算
+      const c6 = s6 - 14 + 2;
+      document.write(`<div style="grid-column: ${c6} / span ${e6 - s6 + 1};"><div class="bar bar-quetiapine"></div></div>`);
+      const after6 = 23 - (e6 - s6 + 1) - (c6 - 2);
+      for (let i = 0; i < after6; i++) document.write('<div></div>');
+    </script>
+
+    <div class="task-name">Cefixime (100 mg)</div>
+    <!-- 2025/11/20 ~ 11/27 -->
+    <script>
+      const s7 = 20, e7 = 27;
+      const c7 = s7 - 14 + 2;
+      document.write(`<div style="grid-column: ${c7} / span ${e7 - s7 + 1};"><div class="bar bar-cefixime"></div></div>`);
+      const after7 = 23 - (e7 - s7 + 1) - (c7 - 2);
+      for (let i = 0; i < after7; i++) document.write('<div></div>');
+    </script>
+
+    <div class="task-name">Benzonatate (100 mg)</div>
+    <!-- 2025/11/21 ~ 12/01 -->
+    <script>
+      const s8 = 21, e8 = 30; // 12/1 = 11/30
+      const c8 = s8 - 14 + 2;
+      document.write(`<div style="grid-column: ${c8} / span ${e8 - s8 + 1};"><div class="bar bar-benzonatate"></div></div>`);
+      const after8 = 23 - (e8 - s8 + 1) - (c8 - 2);
+      for (let i = 0; i < after8; i++) document.write('<div></div>');
+    </script>
+
+    <div class="task-name">Famotidine (20 mg)</div>
+    <!-- 2025/11/21 ~ 12/05 -->
+    <script>
+      const s9 = 21, e9 = 30 + 5; // 12/5 = 11/14 起算
+      const c9 = s9 - 14 + 2;
+      document.write(`<div style="grid-column: ${c9} / span ${e9 - s9 + 1};"><div class="bar bar-famotidine"></div></div>`);
+      const after9 = 23 - (e9 - s9 + 1) - (c9 - 2);
+      for (let i = 0; i < after9; i++) document.write('<div></div>');
+    </script>
+
+    <div class="task-name">Darbepoetin Alfa (20 mcg)</div>
+    <!-- 2025/11/21 ~ 12/05, 每週一次 (QW4) -->
+    <script>
+      const s10 = 21, e10 = 30 + 5;
+      const c10 = s10 - 14 + 2;
+      // 這邊簡單畫整段，但實際是每週一次
+      document.write(`<div style="grid-column: ${c10} / span ${e10 - s10 + 1};"><div class="bar bar-darbepoetin"></div></div>`);
+      const after10 = 23 - (e10 - s10 + 1) - (c10 - 2);
+      for (let i = 0; i < after10; i++) document.write('<div></div>');
+    </script>
+
+  </div>
+
+</body>
+</html>
